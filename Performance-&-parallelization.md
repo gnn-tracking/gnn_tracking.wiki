@@ -5,7 +5,7 @@
 
 ![image](https://user-images.githubusercontent.com/13602468/196554869-9d2af18c-95ea-4c4d-b52b-f79d74c84ba4.png)
 
-Size in MB of single graph.
+Size in MB of single graph on disk.
 
 Luckily, the distribution gets narrower if we sum the memory requirements of multiple graphs (here: 25):
 
