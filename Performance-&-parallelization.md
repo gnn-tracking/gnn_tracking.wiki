@@ -17,4 +17,4 @@ Maximum supported batch size on `della` seems to be: 20 (definite failures obser
 
 # Data loader Parallelization
 
-Simply use 6 cores, because we are limited by GPUs anyway.
+Simply use 12 cores, because we are limited by GPUs anyway.
