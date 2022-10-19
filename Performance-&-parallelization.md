@@ -13,7 +13,7 @@ Luckily, the distribution gets narrower if we sum the memory requirements of mul
 
 So for a batch size of ~20, having 30% room should be sufficient.
 
-Maximum supported batch size on `della` seems to be: 19 (definite failures observed for `>= 20`).
+Maximum supported batch size on `della` seems to be: 20 (definite failures observed for `>= 21`).
 
 # Data loader Parallelization
 
