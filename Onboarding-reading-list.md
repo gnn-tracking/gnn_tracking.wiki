@@ -1,6 +1,7 @@
 ## Overall introduction
 
 * [talk by Gage](https://www.youtube.com/watch?v=HBgpOh_mW0o)
+* [List of acronyms](https://github.com/gnn-tracking/gnn_tracking/wiki/Acronyms)
 
 ## Programming skills
 
