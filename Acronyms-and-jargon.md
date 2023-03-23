@@ -5,4 +5,5 @@
 * IN = Interaction Network
 * OC = Object condensation
 * pt = transverse momentum
+* TPP = track parameter prediction
 * truth cut = a cut that uses "truth" information, i.e., information that is only available in simulated training data, not in real-world data
