@@ -15,13 +15,13 @@ Type `checkquota` to check quota.
 
 ```bash
 cd /scratch/gpfs
-mkdir <your username>
+mkdir $USER
 ```
 
 ### Install micromamba
 
 ```bash
-export MAMBA_ROOT_PREFIX=/scratch/gpfs/<your username>/micromamba
+export MAMBA_ROOT_PREFIX=/scratch/gpfs/$USER/micromamba
 curl -Ls https://micro.mamba.pm/api/micromamba/linux-64/latest | tar -xvj bin/micromamba
 eval "$(./bin/micromamba shell hook -s posix)"
 ./bin/micromamba shell init -s bash -p /scratch/gpfs/$USER/micromamba/
