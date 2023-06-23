@@ -1,17 +1,21 @@
-Logging in to della: 
+## Logging in to della
+
+1. Make sure you use the VPN
+
+2. Run
 
 ```
-ssh <username>@[della-gpu@princeton.edu](mailto:della-gpu@princeton.edu) (make sure you’re on the VPN)
+ssh <username>@della-gpu@princeton.edu
 ```
-
-Limited disk space in home directory, environments to be created in `/scratch/gpfs`
 
 Type `checkquota` to check quota.
 
 
 ## Step 1: Installing the mamba environment
 
-### Create a new folder in `/scratch/`
+Limited disk space in home directory, environments to be created in `/scratch/gpfs`
+
+### Create a new folder in `/scratch/gpfs`
 
 ```bash
 cd /scratch/gpfs
@@ -44,8 +48,10 @@ cd gnn_tracking/environments
 micromamba env create --name gnn --file default.yml
 ```
 
-## Step 3: Testing
+## Step 3: Testing the installation
 
 ```
+cd ..
+# you should be in the top dir of the gnn_tracking package now
 pytest
 ```
