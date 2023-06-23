@@ -57,3 +57,16 @@ cd ..
 # you should be in the top dir of the gnn_tracking package now
 pytest
 ```
+
+# Running a Jupyter notebook with the SLURM scheduler
+
+1. [your machine] Connect to the Princeton VPN
+2. Think of a random number between 6000 and 9000. We’ll use 8945 (but yours MUST be different)
+3. [your machine] Log in to della-gpu: `ssh -L 8945:localhost:8945 kl5675@della-gpu.princeton.edu`
+4. [della-gpu] Start tmux by typing `tmux`
+5. [della-gpu] Split window in two with `Ctrl-B % `
+6. [della-gpu] In the left window, allocate resources with `salloc --nodes=1 --ntasks=1 --time=01:00:00 --cpus-per-task=1` ; this is going to log you into a compute node. It’s going to tell you its name, e.g., `della-r4c4n13` (we’ll need that later)
+7. [della-r4c4n13] `micromamba activate gnn`
+8. [della-r4c4n13] `jupyter notebook --port 8945 --no-browser` ; Double check that in the URLs that are displayed you see localhost:8945  
+9. [della-gpu] in the right window, type `ssh -N -L 8945:localhost:8945 della-r4c4n13` (the name from before)
+10. [your machine] Open your browser and copy the link that is shown in step 8
