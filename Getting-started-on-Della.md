@@ -58,7 +58,7 @@ cd ..
 pytest
 ```
 
-# Running a Jupyter notebook with the SLURM scheduler
+# Running your first Jupyter notebook on the SLURM scheduler
 
 1. [your machine] Connect to the Princeton VPN
 2. Think of a random number between 6000 and 9000. We’ll use 8945 (but yours MUST be different)
@@ -70,3 +70,19 @@ pytest
 8. [della-r4c4n13] `jupyter notebook --port 8945 --no-browser` ; Double check that in the URLs that are displayed you see localhost:8945  
 9. [della-gpu] in the right window, type `ssh -N -L 8945:localhost:8945 della-r4c4n13` (the name from before)
 10. [your machine] Open your browser and copy the link that is shown in step 8
+
+# Requesting real resources
+
+[This page](https://researchcomputing.princeton.edu/systems/della) has all the information on the della cluster.
+
+In particular, you will need to modify the above command as follows. To get a 40GB OR 80GB node:
+
+```bash
+salloc --nodes=1 --ntasks=1 --time=01:00:00 --cpus-per-task=1 --gres=gpu:1
+```
+
+to get a node with 80GB:
+
+```bash
+salloc --nodes=1 --ntasks=1 --time=01:00:00 --cpus-per-task=1 --gres=gpu:1 --constraint=gpu80
+```
