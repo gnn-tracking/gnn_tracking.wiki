@@ -37,7 +37,7 @@ Let's check
 echo $MAMBA_ROOT_PREFIX
 ```
 
-should point to /scratch/gpfs/$USER/micromamba
+should point to `/scratch/gpfs/$USER/micromamba`
 
 ## Step 2 Installing our environment
 
