@@ -63,9 +63,10 @@ pytest
 ## Preparation (first time only)
 
 If you haven't done already, install the software (first sections of this document).
+If you are using the global anaconda installation instead of micromamba, you can skip to the next section.
 
 <details>
-<summary>Some context for what we're doing</summary> 
+<summary>Some context for what we're doing (**Click me**)</summary> 
 If we had used the global anaconda installation for our environment rather than micromamba, then everything would have worked out of the box. However, for micromamba we have to do a small hack so that the web GUI finds our installation, namely we have to modify our [`$PATH`](https://www.digitalocean.com/community/tutorials/how-to-view-and-update-the-linux-path-environment-variable) environment variable. However, from the web GUI, the only thing that allows us to do this is to load a custom [environment modules](https://modules.sourceforge.net/). So we have to write our own small module.
 </details>
 
