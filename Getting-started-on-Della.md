@@ -58,7 +58,96 @@ cd ..
 pytest
 ```
 
-# Running your first Jupyter notebook on the SLURM scheduler
+# Running Jupyter notebook from the mydella (web GUI)
+
+## Preparation (first time only)
+
+If you haven't done already, install the software (first sections of this document).
+
+<details>
+<summary>Some context for what we're doing</summary> 
+If we had used the global anaconda installation for our environment rather than micromamba, then everything would have worked out of the box. However, for micromamba we have to do a small hack so that the web GUI finds our installation, namely we have to modify our [`$PATH`](https://www.digitalocean.com/community/tutorials/how-to-view-and-update-the-linux-path-environment-variable) environment variable. However, from the web GUI, the only thing that allows us to do this is to load a custom [environment modules](https://modules.sourceforge.net/). So we have to write our own small module.
+</details>
+
+1. Change directories to your scratch directory: `cd /scratch/gpfs/$USER`
+2. Create a new file called `micromamba-module`: `touch micromamba-module`
+3. Open an editor, e.g. with `nano micromamba-module`
+4. Add the following lines:
+
+```
+#%Module1.0
+module-whatis   "Set PATH for my mamba env"
+prepend-path    PATH "/scratch/gpfs/kl5675/micromamba/envs/gnn/bin/"
+```
+
+In the last line, replace `kl5675` with your user name (assuming that you named your environment `gnn`).
+
+Let's double check a few things (`$` is used to separate input and output):
+
+```bash
+$ file /scratch/gpfs/kl5675/micromamba/envs/gnn/bin/python
+/scratch/gpfs/kl5675/micromamba/envs/gnn/bin/: symbolic link to python3.10
+```
+
+If the python version is different that's fine (but should be `>3.10`).
+
+Let's do another check: Type
+
+```bash
+$ module load $PWD/micromamba-module
+$ which python
+/scratch/gpfs/kl5675/micromamba/envs/gnn/bin/python
+```
+
+(the first command requires the *absolute path* to the module file, hence we prefix the path to the current working directory with `$PWD`).
+The output of the second command should point to the `python` file in your micromamba environment.
+
+OK, we're all set :) 
+
+## Starting a notebook from the web GUI
+
+# Running your first Jupyter notebook on the SLURM scheduler from the CLI.
+
+1. Connect to the Princeton VPN
+2. Go to https://mydella.princeton.edu/
+3. From the top bar, choose "Interactive apps" > "Jupyter"
+
+You need to enter the following information:
+
+1. Number of hours: You decide. Your job will be killed after the time is up, but the fewer hours you request, the less you need to wait initially.
+2. Custom partition: default
+3. Node type: any
+4. Number of cores: depends on what you're doing
+5. Memory allocated: depends on what you're doing
+6. Anaconda 3 version: custom
+7. Custom environment module paths: `/scratch/gpfs/kl5675/` where you replace `kl5675` with your own username
+8. Modules to load instead of the default: `micromamba-module`
+9. Extra SLURM options: `--gres=gpu:1`. If you require 80GB GPUs instead of 40GBs, add ` --constraint=gpu80`
+10. How to handle conda environments from your home directory: Only use those conda envs that already have ipykernel installed
+11. Click 'Launch'
+
+The status will first be "Queued", then changing to "Starting", then "Running". 
+
+1. Click the "Connect to Jupyter" button.
+2. Navigate to an existing notebook or click "New" > "Python3 (ipykernel)". Do **not** choose one of the anaconda options.
+3. You should now have a Jupyter notebook in your environment.
+
+Let's check that everything is working: Type
+
+```python3
+# check if import is working
+import gnn_tracking
+# check that we have a GPU
+import torch
+# should show True
+torch.cuda.is_available()
+```
+
+**After you finish your calculations, go back to the della web portal and click "Delete" for the running Jupyter session.**
+
+## Starting a Jupyter notebook from the CLI (advanced)
+
+**Check out the simpler version above**
 
 1. [your machine] Connect to the Princeton VPN
 2. Think of a random number between 6000 and 9000. We’ll use 8945 (but yours MUST be different)
