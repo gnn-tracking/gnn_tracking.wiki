@@ -106,8 +106,6 @@ OK, we're all set :)
 
 ## Starting a notebook from the web GUI
 
-# Running your first Jupyter notebook on the SLURM scheduler from the CLI.
-
 1. Connect to the Princeton VPN
 2. Go to https://mydella.princeton.edu/
 3. From the top bar, choose "Interactive apps" > "Jupyter"
