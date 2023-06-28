@@ -121,7 +121,7 @@ You need to enter the following information:
 6. Anaconda 3 version: custom
 7. Custom environment module paths: `/scratch/gpfs/kl5675/` where you replace `kl5675` with your own username
 8. Modules to load instead of the default: `micromamba-module`
-9. Extra SLURM options: `--gres=gpu:1`. If you require 80GB GPUs instead of 40GBs, add ` --constraint=gpu80`
+9. Extra SLURM options: `--gres=gpu:1`. If you require 80GB GPUs instead of 40GBs, add ` --constraint=gpu80` (also see the last section of this document)
 10. How to handle conda environments from your home directory: Only use those conda envs that already have ipykernel installed
 11. Click 'Launch'
 
@@ -144,6 +144,19 @@ torch.cuda.is_available()
 
 **After you finish your calculations, go back to the della web portal and click "Delete" for the running Jupyter session.**
 
+### Debugging
+
+You can access logs for the SLURM job that was created under the hood from the web GUI: 
+
+<img width="934" alt="image" src="https://github.com/gnn-tracking/gnn_tracking/assets/13602468/ce25401d-d6d0-46eb-a8b9-f64b092f6ac7">
+
+To do this, click on the link after "Session ID". You'll see a file browser. Click on `output.log` for the log. If this file doesn't exist yet, your job probably hasn't started yet (it's still queued). Whenever something is going wrong, you should copy this log and attach it to your report.
+
+After you leave the "Interactive app" page, you will no longer find this link. However, the files are in your home directory on `della`. For example at `/home/$USER/ondemand/data/sys/dashboard/batch_connect/sys/jupyter/output/dd4824c3-866d-4cbe-b502-a004d610bfcc` (the hashes will be different).
+
+Please also include the files `user_defined_context.json` and `job_script_options.json` in your report.
+
+
 ## Starting a Jupyter notebook from the CLI (advanced)
 
 **Check out the simpler version above**
@@ -159,7 +172,7 @@ torch.cuda.is_available()
 9. [della-gpu] in the right window, type `ssh -N -L 8945:localhost:8945 della-r4c4n13` (the name from before)
 10. [your machine] Open your browser and copy the link that is shown in step 8
 
-# Requesting real resources
+# Requesting resources with SLURM
 
 [This page](https://researchcomputing.princeton.edu/systems/della) has all the information on the della cluster.
 
