@@ -24,6 +24,8 @@ cd /scratch/gpfs
 mkdir $USER
 ```
 
+`$USER` is an environment variable that holds your user name (you do not have to replace it).
+
 ### Install micromamba
 
 ```bash
