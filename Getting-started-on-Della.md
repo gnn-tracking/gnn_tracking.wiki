@@ -158,6 +158,53 @@ After you leave the "Interactive app" page, you will no longer find this link. H
 
 Please also include the files `user_defined_context.json` and `job_script_options.json` in your report.
 
+<details>
+<summary>This is how the log looks if it is successful.</summary>
+
+```
+Script starting...
+Waiting for Jupyter server to open port 19096...
+Starting main script...
+TTT - Sat Jul  1 20:47:24 EDT 2023
+Creating env launcher wrapper script...
+Creating launcher wrapper script...
+TTT - Sat Jul  1 20:47:24 EDT 2023
+Creating custom Jupyter kernels...
+cp: cannot stat '/home/kl5675/ondemand/data/sys/dashboard/batch_connect/sys/jupyter/output/65d258e3-ad5c-4d45-9ef5-b433fc3934dd/assets/python_/*': No such file or directory
+TTT - Sat Jul  1 20:47:24 EDT 2023
+Creating custom Jupyter kernels from user-created Conda environments...
+Creating kernel for /home/kl5675/.conda/envs/*/...
+
+EnvironmentLocationNotFound: Not a conda environment: /home/kl5675/.conda/envs/*
+
+TTT - Sat Jul  1 20:47:24 EDT 2023
+Creating custom Jupyter kernels from local anaconda installations...
+Currently Loaded Modulefiles:
+ 1) micromamba-module
+TTT - Sat Jul  1 20:47:24 EDT 2023
++ jupyter kernelspec list
+Available kernels:
+  sys_python27      /home/kl5675/ondemand/data/sys/dashboard/batch_connect/sys/jupyter/output/65d258e3-ad5c-4d45-9ef5-b433fc3934dd/share/jupyter/kernels/sys_python27
+  sys_python36      /home/kl5675/ondemand/data/sys/dashboard/batch_connect/sys/jupyter/output/65d258e3-ad5c-4d45-9ef5-b433fc3934dd/share/jupyter/kernels/sys_python36
+  sys_python37      /home/kl5675/ondemand/data/sys/dashboard/batch_connect/sys/jupyter/output/65d258e3-ad5c-4d45-9ef5-b433fc3934dd/share/jupyter/kernels/sys_python37
+  sys_python37_2    /home/kl5675/ondemand/data/sys/dashboard/batch_connect/sys/jupyter/output/65d258e3-ad5c-4d45-9ef5-b433fc3934dd/share/jupyter/kernels/sys_python37_2
+  sys_python38      /home/kl5675/ondemand/data/sys/dashboard/batch_connect/sys/jupyter/output/65d258e3-ad5c-4d45-9ef5-b433fc3934dd/share/jupyter/kernels/sys_python38
+  python3           /scratch/gpfs/kl5675/micromamba/envs/gnn/share/jupyter/kernels/python3
+TTT - Sat Jul  1 20:47:28 EDT 2023
++ jupyter notebook --config=/home/kl5675/ondemand/data/sys/dashboard/batch_connect/sys/jupyter/output/65d258e3-ad5c-4d45-9ef5-b433fc3934dd/config.py
+[I 20:47:30.006 NotebookApp] Serving notebooks from local directory: /
+[I 20:47:30.006 NotebookApp] Jupyter Notebook 6.5.4 is running at:
+[I 20:47:30.006 NotebookApp] http://della-l09g2:19096/node/della-l09g2/19096/
+[I 20:47:30.006 NotebookApp] Use Control-C to stop this server and shut down all kernels (twice to skip confirmation).
+Discovered Jupyter server listening on port 19096!
+Generating connection YAML file...
+[I 20:47:46.288 NotebookApp] 302 POST /node/della-l09g2/19096/login (172.17.2.9) 1.220000ms
+[I 20:47:46.401 NotebookApp] 302 GET /node/della-l09g2/19096/ (172.17.2.9) 0.460000ms
+[W 20:48:56.752 NotebookApp] Notebook home/kl5675/Documents/23/git_sync/tutorials/notebooks/009_build_graphs_ml.ipynb is not trusted
+[I 20:48:57.493 NotebookApp] Kernel started: 10d06d3a-1927-423f-ba19-4f5e27036228, name: python3
+```
+
+</details>
 
 ## Starting a Jupyter notebook from the CLI (advanced)
 
