@@ -105,14 +105,15 @@ $ which python
 (the first command requires the *absolute path* to the module file, hence we prefix the path to the current working directory with `$PWD`).
 The output of the second command should point to the `python` file in your micromamba environment.
 
-Finally, let's make sure we `jupyter lab` available.
+Finally, let's make sure that `jupyter lab` is available.
 
 ```bash
 mamba activate gnn
 jupyter lab
 ```
 
-If you only see a help message that ends with 
+If you see the jupyter lab starting (lot's of colorful output), then it's already installed. You can quit it by hitting `Ctrl-C` a bunch of times.
+If you instead only see a help message that ends with 
 
 > Jupyter command `jupyter-lab` not found.
 
@@ -122,7 +123,8 @@ then do
 mamba install -c conda-forge jupyterlab
 ```
 
-if you see the jupyter lab starting (lot's of colorful output), you can quit it by hitting `Ctrl-C` a bunch of times.
+to install it.
+
 
 OK, we're all set :) 
 
