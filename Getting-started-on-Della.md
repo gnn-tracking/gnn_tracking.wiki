@@ -108,7 +108,7 @@ The output of the second command should point to the `python` file in your micro
 Finally, let's make sure that `jupyter lab` is available.
 
 ```bash
-mamba activate gnn
+micromamba activate gnn
 jupyter lab
 ```
 
@@ -120,7 +120,7 @@ If you instead only see a help message that ends with
 then do
 
 ```
-mamba install -c conda-forge jupyterlab
+micromamba install -c conda-forge jupyterlab
 ```
 
 to install it.
