@@ -1,6 +1,7 @@
 ## Overall introduction
 
-* [talk by Gage](https://www.youtube.com/watch?v=HBgpOh_mW0o)
+* [Talk by Gage (Video)](https://www.youtube.com/watch?v=HBgpOh_mW0o)
+* [CHEP talk](https://indico.jlab.org/event/459/contributions/11741/)
 * [List of acronyms](https://github.com/gnn-tracking/gnn_tracking/wiki/Acronyms-and-jargon)
 
 ## Programming skills
