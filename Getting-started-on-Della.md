@@ -242,6 +242,8 @@ Generating connection YAML file...
 9. [della-gpu] in the right window, type `ssh -N -L 8945:localhost:8945 della-r4c4n13` (the name from before)
 10. [your machine] Open your browser and copy the link that is shown in step 8
 
+![image](https://github.com/gnn-tracking/gnn_tracking/assets/13602468/a80d8f1f-e784-4a25-ae17-be504269af37)
+
 # Requesting resources with SLURM
 
 [This page](https://researchcomputing.princeton.edu/systems/della) has all the information on the della cluster.
